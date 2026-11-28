@@ -31,7 +31,7 @@ flowchart LR
   V -->|"/more-projects"| REDIR["308 redirect to bookchaowalit.com"]
   PAGE -.->|"errors only, if DSN set"| SENTRY["Sentry (request, user, breadcrumbs, extra, URL queries removed; error text otherwise sent)"]
   PUSH["push or PR to main"] --> CI["GitHub CI: lint, typecheck, tests 90% gate, build, security scan (no deploy job)"]
-  PUSH -.->|"separate path"| VDEP["Vercel deploy: CLI, Git link points to old repo [ต้องยืนยัน]"]
+  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link deploys push to main (verified 2026-11-28)"]
 ```
 
 Sources: `lib/lab.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/route.ts`, `next.config.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
@@ -39,7 +39,7 @@ Sources: `lib/lab.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/r
 ข้อเท็จจริงสำคัญจากโค้ด:
 
 - รายการที่ผู้ใช้เพิ่มอยู่ในเบราว์เซอร์เท่านั้น MCP มองไม่เห็น; ไม่มี export หรือ sync
-- ไม่มี workflow deploy ใน repo; ตาม PRODUCT.md (2026-10-23) deploy ด้วย Vercel CLI และ Git link ชี้ repo เก่า [ต้องยืนยัน] สถานะวันนี้
+- ไม่มี workflow deploy ใน repo; Vercel Git link ของโปรเจกต์ `bookchaowalit-lab-frontend` deploy push ไป `main` (ตรวจผ่าน Vercel API 2026-11-28); production รันตรงกับ `main` HEAD e1b0b3f (deploy ผ่าน Vercel Git, ตรวจ 2026-11-28)
 - PRODUCT.md ระบุ Vercel Analytics แต่ไม่พบการใช้งานใน `app/`, `components/`, `package.json` ของ commit นี้ [ต้องยืนยัน]
 - `NEXT_PUBLIC_SENTRY_DSN` บน production: [ต้องยืนยัน]; เมื่อเปิด Sentry `beforeSend` (`lib/sentry.ts`) ลบ request, user, breadcrumbs, extra, contexts นอก platform, ตัด query/hash และลบ frame vars แต่ไม่ได้กรองข้อมูลอื่นในข้อความ error; error report เป็นข้อยกเว้นของ "ข้อมูลอยู่ในเบราว์เซอร์"
 
@@ -58,9 +58,8 @@ Sources: `PRODUCT.md` (owner action D9)
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า (site ตามหลัง main) → เชื่อม Vercel Git กับ `devtools-lab-web` | decide | owner | `PRODUCT.md` owner action D9 [ต้องยืนยัน] สถานะปัจจุบัน |
+| G1 | deploy ด้วย CLI และ Git link ชี้ repo เก่า (site ตามหลัง main) → เชื่อม Vercel Git กับ `devtools-lab-web` | done | owner | `PRODUCT.md` owner action D9; Vercel API 2026-11-28: project `bookchaowalit-lab-frontend` Git link → `bookchaowalit-website/devtools-lab-web`, production branch `main` |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์ `bookchaowalit-lab-frontend` ยังชี้ repo เก่าอยู่หรือไม่
 - `NEXT_PUBLIC_SENTRY_DSN` ตั้งบน production หรือไม่
