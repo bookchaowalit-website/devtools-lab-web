@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 // The font variable sits on <html>: the App shell tokens live on :root and read it from there.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 const description = "A notebook for experiments kept in your browser: the question, the area, what you observed and its state.";
+
+const SOCIAL_CARD = socialCard("https://lab.bookchaowalit.com");
 
 export const metadata: Metadata = {
   title: "Lab notebook | Bookchaowalit",
@@ -14,7 +17,8 @@ export const metadata: Metadata = {
   creator: "Bookchaowalit",
   metadataBase: new URL("https://lab.bookchaowalit.com"),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", title: "Lab notebook | Bookchaowalit", description, siteName: "Bookchaowalit" },
+  openGraph: { type: "website", title: "Lab notebook | Bookchaowalit", description, siteName: "Bookchaowalit", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 
