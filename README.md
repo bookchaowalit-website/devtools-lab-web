@@ -4,7 +4,7 @@ A browser-local experiment log: two authored sample entries, plus your own entri
 and state (Draft, Active, Done). Search, filter by state, change state and remove. Entries are kept in this
 browser's localStorage only.
 
-Live: https://lab.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://lab.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 
