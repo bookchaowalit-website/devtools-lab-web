@@ -31,7 +31,7 @@ flowchart LR
   V -->|"/more-projects"| REDIR["308 redirect to bookchaowalit.com"]
   PAGE -.->|"errors only, if DSN set"| SENTRY["Sentry (request, user, breadcrumbs, extra, URL queries removed; error text otherwise sent)"]
   PUSH["push or PR to main"] --> CI["GitHub CI: lint, typecheck, tests 90% gate, build, security scan (no deploy job)"]
-  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link deploys push to main (verified 2026-11-28)"]
+  PUSH -.->|"separate path"| VDEP["Vercel deploy: Vercel Git link builds each push to main, production updates when the build succeeds (verified 2026-11-28)"]
 ```
 
 Sources: `lib/lab.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/route.ts`, `next.config.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
